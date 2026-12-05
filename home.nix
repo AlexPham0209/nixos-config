@@ -17,6 +17,9 @@
   # environment.
   home.packages = with pkgs; [
     discord
+    godot
+    jetbrains.idea
+    blender
     (pkgs.writeShellScriptBin "my-hello" ''
       echo "Hello, ${config.home.username}!"
     '')
