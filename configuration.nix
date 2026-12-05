@@ -67,6 +67,9 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
+  # Bluetooth
+  hardware.bluetooth.enable = true;
+
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -83,15 +86,10 @@
   # services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."alex" = {
+  users.users.alex = {
   	isNormalUser = true;
     description = "alex";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-      kdePackages.kate
-      discord
-    #  thunderbird
-    ];
   };
 
   # Install firefox.
@@ -112,17 +110,12 @@
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
     vscode
-    (python3.withPackages (python-pkgs: with python-pkgs; [
-      pandas
-      requests
-    ]))
-    jdk
-    discord-ptb
+    python313
     htop
     fastfetch
     uv
     neovim
-    xclip
+    typst
   ];
   
   # Some programs need SUID wrappers, can be configured further or are

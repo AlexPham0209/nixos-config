@@ -2,9 +2,9 @@
   description = "Flake :D";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -19,7 +19,7 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             users.alex = ./home.nix;
-	          extraSpecialArgs = { inherit inputs; };
+            extraSpecialArgs = { inherit inputs; };
             backupFileExtension = "backup";
           };
         }
