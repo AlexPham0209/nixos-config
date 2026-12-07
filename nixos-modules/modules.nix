@@ -1,0 +1,12 @@
+{ config, lib, ... }: {
+  imports = [
+    ./grub.nix
+    ./graphics.nix
+    ./audio.nix
+    ./users.nix
+  ];
+
+  grub.enable = lib.mkDefault true;
+  graphics.nvidia.enable = lib.mkDefault true;
+  audio.enable = lib.mkDefault true;
+}

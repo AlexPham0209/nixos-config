@@ -19,7 +19,8 @@
     discord
     godot
     jetbrains.idea
-    blender
+    spotify
+    (blender.override {config.cudaSupport=true; config.rocmSupport=false;}) 
     (pkgs.writeShellScriptBin "my-hello" ''
       echo "Hello, ${config.home.username}!"
     '')
