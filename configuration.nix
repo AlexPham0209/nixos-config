@@ -10,28 +10,21 @@
   ]; 
 
   # Nix settings
-  # nix.settings = {
-  #   substituters = [ "https://cache.nixos-cuda.org" ];
-  #   trusted-public-keys = [
-  #     "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-  #   ];
-  # };
-
-  # Use Grub Bootloader
-  grub.enable = true;
-
+  nix.settings = {
+    substituters = [ "https://cache.nixos-cuda.org" ];
+    trusted-public-keys = [
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+    ];
+  };
+  
   # Setup experimental packages including Flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
 
-  # Enable networking
-  networking.networkmanager.enable = true;
+  # Use Grub Bootloader
+  grub.enable = true;
 
   # Set your time zone.
   time.timeZone = "America/New_York";
@@ -65,17 +58,14 @@
     variant = "";
   };
 
+  network.enable = true;
+  audio.enable = true; 
+
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
   # Bluetooth
   hardware.bluetooth.enable = true;
-
-  # Enable Audio
-  audio.enable = true; 
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
 
   # Install software across all users
   programs.firefox.enable = true;
@@ -86,9 +76,6 @@
     libraries = with pkgs; [
     ];
   };
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -118,10 +105,6 @@
   services.openssh.enable = true;
   graphics.nvidia.enable = true;
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ 57621 ];
-  # networking.firewall.allowedUDPPorts = [ 5353 ];
-  
   # Clean any configurations older than 30 days
   nix.gc = {
     automatic = true;
@@ -129,31 +112,5 @@
     options = "--delete-older-than 30d";
   };
 
-
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  # Copy the NixOS configuration file and link it from the resulting system
-  # (/run/current-system/configuration.nix). This is useful in case you
-  # accidentally delete configuration.nix.
-  # system.copySystemConfiguration = true;
-
-  # This option defines the first version of NixOS you have installed on this particular machine,
-  # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
-  #
-  # Most users should NEVER change this value after the initial install, for any reason,
-  # even if you've upgraded your system to a new NixOS release.
-  #
-  # This value does NOT affect the Nixpkgs version your packages and OS are pulled from,
-  # so changing it will NOT upgrade your system - see https://nixos.org/manual/nixos/stable/#sec-upgrading for how
-  # to actually do that.
-  #
-  # This value being lower than the current NixOS release does NOT mean your system is
-  # out of date, out of support, or vulnerable.
-  #
-  # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
-  # and migrated your data accordingly.
-  #
-  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.05"; # Did you read the comment?
 }
