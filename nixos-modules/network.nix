@@ -1,7 +1,7 @@
 /**
   Grub Bootloader Configurations
  */
-{ config, lib, ... }: {
+{ config, lib, inputs, pkgs, ... }: {
   options = {
     network.enable = lib.mkEnableOption "Enable network settings";
     network.enable_proxy = lib.mkEnableOption "Enable proxy"; 
@@ -11,7 +11,11 @@
     networking.networkmanager.enable = true;
     networking.hostName = "nixos"; 
     networking.wireless.enable = true;
-    networking.firewall.enable = true;
+    networking.firewall = {
+      enable = true;
+      allowedUDPPorts = [ 5353 ];
+      allowedTCPPorts = [ 5354 ]; 
+    };
 
     # Enable network proxy
     networking.proxy = lib.mkIf config.network.enable_proxy {

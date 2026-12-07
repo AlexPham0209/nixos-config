@@ -1,4 +1,4 @@
-{ config, lib, ... }: {
+{ config, lib, inputs, pkgs, ... }: {
   imports = [
     ./grub.nix
     ./graphics.nix

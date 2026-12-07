@@ -1,7 +1,7 @@
 /**
   Grub Bootloader Configurations
  */
-{ config, lib, ... }: {
+{ config, lib, inputs, pkgs, ... }: {
   options = {
     grub.enable = lib.mkEnableOption "Enable GRUB Bootloader";
   }; 

@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }: {
+{ config, lib, inputs, pkgs, ... }: {
   options = {
     audio.enable = lib.mkEnableOption "Use Pipewire Audio Configuration";
   };
