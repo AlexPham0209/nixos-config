@@ -3,11 +3,9 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 { config, pkgs, ... }: {
-  # Module Imports
   imports = [
     ./hardware-configuration.nix
-    ./nixos-modules/modules.nix
-  ]; 
+  ];
 
   # Nix settings
   nix.settings = {
@@ -58,6 +56,7 @@
     variant = "";
   };
 
+  graphics.nvidia.enable = true;
   network.enable = true;
   audio.enable = true; 
 
@@ -70,7 +69,6 @@
   # Install software across all users
   programs.firefox.enable = true;
   programs.steam.enable = true;
-  programs.git.enable = true;
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
@@ -99,11 +97,8 @@
     enableSSHSupport = true;
   };
 
-  # List services that you want to enable:
-
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
-  graphics.nvidia.enable = true;
 
   # Clean any configurations older than 30 days
   nix.gc = {

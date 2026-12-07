@@ -9,21 +9,31 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+  outputs = { self, nixpkgs, home-manager, ... }@inputs: 
+    let 
       system = "x86-64-linux";
-      modules = [
-        ./configuration.nix
-        home-manager.nixosModules.home-manager {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            users.alex = ./home.nix;
-            extraSpecialArgs = { inherit inputs; };
-            backupFileExtension = "backup";
-          };
-        }
-      ];
+    in {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [
+          # Nix OS configurations and modules
+          ./configuration.nix
+          ./nixos-modules
+
+          # Home Manager as a NixOS module
+          home-manager.nixosModules.home-manager {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              users.alex = ./home.nix;
+              extraSpecialArgs = { inherit inputs; };
+              backupFileExtension = "backup";
+              sharedModules = [
+                ./home-modules
+              ];
+            };
+          }
+        ];
+      };
     };
-  };
 }
