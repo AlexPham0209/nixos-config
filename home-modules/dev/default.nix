@@ -5,6 +5,7 @@
     ./java.nix
     ./godot.nix
     ./c.nix
+    ./node.nix
     ./git.nix
   ];
 
@@ -14,4 +15,5 @@
   godot.enable = lib.mkDefault true;
   c.enable = lib.mkDefault true;
   git.enable = lib.mkDefault true;
+  node.enable = lib.mkDefault true;
 }
