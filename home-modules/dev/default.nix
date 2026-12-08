@@ -5,6 +5,7 @@
     ./java.nix
     ./godot.nix
     ./c.nix
+    ./git.nix
   ];
 
   rust.enable = lib.mkDefault true;
@@ -12,4 +13,5 @@
   java.enable = lib.mkDefault true;
   godot.enable = lib.mkDefault true;
   c.enable = lib.mkDefault true;
+  git.enable = lib.mkDefault true;
 }
