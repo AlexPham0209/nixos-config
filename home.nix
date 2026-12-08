@@ -7,7 +7,6 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = with pkgs; [
-    jetbrains.idea
     (pkgs.writeShellScriptBin "my-hello" ''
       echo "Hello, ${config.home.username}!"
     '')
@@ -22,10 +21,6 @@
   home.sessionVariables = {
     EDITOR = "emacs";
   };
-
-  # Programs
-  blender.enable = true;
-  godot.enable = true;
 
   programs.home-manager.enable = true;
   home.stateVersion = "26.05"; 
