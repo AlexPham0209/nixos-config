@@ -29,6 +29,7 @@
           "nix.enableLanguageServer" = true;
           "nix.formatterPath" = "nixfmt";
           "nix.serverPath" = "nixd";
+          "editor.lineNumbers" = "relative";
           "nix.serverSettings" = {
             "nixd" = {
               "formatting" = {
@@ -80,6 +81,18 @@
           {
             command = "editor.action.rename";
             key = "shift+f6";
+          }
+
+          # Previous tab 
+          {
+            command = "workbench.action.previousEditor";
+            key = "alt+left";
+          }
+
+          # Next tab 
+          {
+            command = "workbench.action.nextEditor";
+            key = "alt+right";
           }
         ];
       };   

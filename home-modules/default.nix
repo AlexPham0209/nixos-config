@@ -1,13 +1,10 @@
 { config, lib, inputs, pkgs, ... }: {
   imports = [
-    ./discord.nix
-    ./spotify.nix
+    ./internet
     ./art
     ./dev
     ./games
     ./editors
+    ./terminal
   ];
-
-  discord.enable = lib.mkDefault true;
-  spotify.enable = lib.mkDefault true;
 }

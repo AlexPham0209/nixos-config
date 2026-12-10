@@ -1,4 +1,11 @@
-{ config, lib, inputs, pkgs, ...}: {
+{
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+{
   options = {
     neovim.enable = lib.mkEnableOption "Enable NeoVim";
     neovim.nvf.enable = lib.mkEnableOption "Enable NVF";
@@ -24,12 +31,14 @@
           vim = {
             viAlias = true;
             vimAlias = true;
+
             opts.expandtab = true;
+            opts.tabstop = 2;
+            opts.shiftwidth = 2;
 
             statusline.lualine.enable = true;
             telescope.enable = true;
             autocomplete.blink-cmp.enable = true;
-
             spellcheck.enable = true;
 
             theme = {
@@ -115,8 +124,10 @@
               gitsigns.codeActions.enable = false;
             };
 
-            treesitter.context.enable = true;
-
+            treesitter = {
+              indent.enable = true;
+              context.enable = true;
+            };
             # File system
             filetree.neo-tree = {
               enable = true;
@@ -142,7 +153,7 @@
                 lazygit.enable = true;
               };
             };
-            
+
             utility = {
               ccc.enable = false;
               smart-paste-nvim.enable = false;
@@ -174,6 +185,5 @@
           };
         };
       };
-    }
-  );
+    });
 }
