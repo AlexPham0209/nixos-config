@@ -7,7 +7,7 @@
   config = lib.mkIf config.bash.enable {
     programs.bash.enable = true;
     home.sessionVariables = {
-      EDITOR = "emacs";
+      EDITOR = "vim";
     };
   };
 }

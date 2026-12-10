@@ -16,12 +16,6 @@
 
   };
 
-  # Bash configurations
-  programs.bash.enable = true;
-  home.sessionVariables = {
-    EDITOR = "emacs";
-  };
-
   programs.home-manager.enable = true;
   home.stateVersion = "26.05"; 
 }
