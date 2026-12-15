@@ -15,10 +15,18 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, nvf, ... }@inputs: 
-    let 
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      nvf,
+      ...
+    }@inputs:
+    let
       system = "x86-64-linux";
-    in {
+    in
+    {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs; };
@@ -28,7 +36,8 @@
           ./nixos-modules
 
           # Home Manager as a NixOS module
-          home-manager.nixosModules.home-manager {
+          home-manager.nixosModules.home-manager
+          {
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;

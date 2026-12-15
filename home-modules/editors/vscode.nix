@@ -1,4 +1,11 @@
-{ config, lib, inputs, pkgs, ... }: {
+{
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+{
   options = {
     vscode.enable = lib.mkEnableOption "Enable Visual Studio Code";
   };
@@ -24,7 +31,7 @@
           "[nix]" = {
             "editor.tabSize" = 2;
           };
-          
+
           # Nix LSP support
           "nix.enableLanguageServer" = true;
           "nix.formatterPath" = "nixfmt";
@@ -41,18 +48,20 @@
                   "expr" = "(builtins.getFlake \"/absolute/path/to/flake\").nixosConfigurations.<name>.options";
                 };
                 "home-manager" = {
-                  "expr" = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.<name>.options.home-manager.users.type.getSubOptions []";
+                  "expr" =
+                    "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.<name>.options.home-manager.users.type.getSubOptions []";
                 };
 
                 "nix-darwin" = {
-                  "expr" = "(builtins.getFlake \"\${workspaceFolder}/path/to/flake\").darwinConfigurations.<name>.options";
+                  "expr" =
+                    "(builtins.getFlake \"\${workspaceFolder}/path/to/flake\").darwinConfigurations.<name>.options";
                 };
               };
             };
           };
         };
 
-        keybindings = [ 
+        keybindings = [
           # Go to file
           {
             command = "workbench.action.quickOpen";
@@ -77,25 +86,73 @@
             key = "ctrl+shift+b";
           }
 
-          # Rename 
+          # Rename
           {
             command = "editor.action.rename";
             key = "shift+f6";
           }
 
-          # Previous tab 
+          # Previous tab
           {
             command = "workbench.action.previousEditor";
             key = "alt+left";
           }
 
-          # Next tab 
+          # Next tab
           {
             command = "workbench.action.nextEditor";
             key = "alt+right";
           }
+
+          # Create new terminal
+          {
+            command = "workbench.action.terminal.new";
+            key = "ctrl+shift+t";
+          }
+
+          # Open terminal
+          {
+            command = "workbench.action.terminal.toggleTerminal";
+            key = "ctrl+t";
+          }
+          
+          # Go to previous change (editor)
+          {
+            command = "workbench.action.editor.previousChange";
+            key = "ctrl+alt+shift+up";
+          }
+
+          # Go to next change (editor) 
+          {
+            command = "workbench.action.editor.nextChange";
+            key = "ctrl+shift+alt+down";
+          }
+
+          # # Go to previous change (compare editor)
+          # {
+          #   command = "workbench.action.compareEditor.previousChange";
+          #   key = "ctrl+alt+shift+up";
+          # }
+
+          # # Go to next change (compare editor) 
+          # {
+          #   command = "workbench.action.compareEditor.nextChange";
+          #   key = "ctrl+shift+alt+down";
+          # }
+
+          # # Go to previous change (multi-diff)
+          # {
+          #   command = "multiDiffEditor.goToPreviousChange";
+          #   key = "ctrl+alt+shift+up";
+          # }
+
+          # # Go to next change (multi-diff) 
+          # {
+          #   command = "multiDiffEditor.goToNextChange";
+          #   key = "ctrl+shift+alt+down";
+          # }
         ];
-      };   
+      };
     };
   };
 }
