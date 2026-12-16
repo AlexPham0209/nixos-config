@@ -94,22 +94,22 @@
               java = {
                 enable = config.java.enable;
               };
+
+              html = {
+                enable = true;
+              };
             };
 
             # Controls visual aspects
             visuals = {
               nvim-scrollbar.enable = true;
-              neoscroll-nvim.enable = true;
-              twilight-nvim.enable = true;
               satellite-nvim.enable = true;
               nvim-web-devicons.enable = true;
               nvim-cursorline.enable = true;
               cinnamon-nvim.enable = true;
               fidget-nvim.enable = true;
-
               highlight-undo.enable = true;
               blink-indent.enable = true;
-              indent-blankline.enable = true;
             };
 
             # For specific actions such as <leader> and <C+W> show options and key bindings
@@ -129,6 +129,7 @@
             treesitter = {
               indent.enable = true;
               context.enable = true;
+              autotagHtml = true;
             };
 
             # File system
@@ -175,7 +176,6 @@
               smart-paste-nvim.enable = true;
               auto-indent-nvim.enable = true;
               diffview-nvim.enable = true;
-              icon-picker.enable = true;
               surround.enable = true;
               leetcode-nvim.enable = true;
               multicursors.enable = true;

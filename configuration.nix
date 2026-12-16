@@ -4,6 +4,7 @@
 
 {
   config,
+  lib,
   pkgs,
   inputs,
   ...
@@ -77,6 +78,7 @@
 
   # Install software across all users
   programs.firefox.enable = true;
+  programs.google-chrome.enable = true;
   programs.steam.enable = true;
   programs.nix-ld = {
     enable = true;
@@ -84,7 +86,8 @@
     ];
   };
 
-  # List packages installed in system profile.
+  fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
@@ -115,7 +118,7 @@
     options = "--delete-older-than 30d";
   };
 
-  # Environment shells aliases 
+  # Environment shells aliases
   environment.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake ~/nix";
   };
