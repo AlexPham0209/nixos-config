@@ -16,6 +16,16 @@
 
       settings = {
         font.normal.family = "JetBrains Mono";
+        bell = {
+          duration = 500;
+          animation = "Ease";
+          color = "#777777";
+        };
+        cursor.style = {
+          shape = "Beam";
+          blinking = "On";
+        };
+        font.size = 12.0;
       };
     };
   };

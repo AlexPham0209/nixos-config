@@ -1,4 +1,11 @@
-{ config, lib, inputs, pkgs, ... }: {
+{
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+{
   options = {
     idea.enable = lib.mkEnableOption "Enable Intellij IDE";
   };

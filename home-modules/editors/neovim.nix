@@ -32,8 +32,7 @@
               transparent = false;
             };
 
-            # Tab and spacing settings
-            opts.expandtab = true;
+            # Tab and spacing settings (Use two spaces)
             opts.tabstop = 2;
             opts.shiftwidth = 2;
 
@@ -68,11 +67,9 @@
               enableFormat = true;
               enableTreesitter = true;
               enableExtraDiagnostics = true;
-
               bash.enable = true;
               just.enable = true;
               nu.enable = true;
-
               nix = {
                 enable = config.nix.enable;
                 lsp.servers = [ "nixd" ];
@@ -102,7 +99,7 @@
 
             # Controls visual aspects
             visuals = {
-              nvim-scrollbar.enable = true;
+              nvim-scrollbar.enable = false;
               satellite-nvim.enable = true;
               nvim-web-devicons.enable = true;
               nvim-cursorline.enable = true;
@@ -174,7 +171,7 @@
 
             utility = {
               smart-paste-nvim.enable = true;
-              auto-indent-nvim.enable = true;
+              auto-indent-nvim.enable = false;
               diffview-nvim.enable = true;
               surround.enable = true;
               leetcode-nvim.enable = true;
@@ -184,7 +181,7 @@
               nvim-biscuits.enable = true;
 
               motion = {
-                hop.enable = true;
+                hop.enable = false;
                 leap.enable = true;
                 precognition.enable = true;
               };
