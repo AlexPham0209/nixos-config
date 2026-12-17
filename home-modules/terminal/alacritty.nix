@@ -21,10 +21,6 @@
           animation = "Ease";
           color = "#777777";
         };
-        cursor.style = {
-          shape = "Beam";
-          blinking = "On";
-        };
         font.size = 12.0;
       };
     };
