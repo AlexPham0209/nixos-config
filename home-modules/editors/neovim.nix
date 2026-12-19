@@ -48,7 +48,10 @@
           autocomplete.blink-cmp.enable = true;
           snippets.luasnip.enable = true;
           autopairs.nvim-autopairs.enable = true;
-
+          clipboard = {
+            enable = true;
+            providers.wl-copy.enable = true;
+          };
           # LSP settings
           lsp = {
             enable = true;
@@ -87,9 +90,8 @@
               enable = config.java.enable;
             };
 
-            html = {
-              enable = true;
-            };
+            html.enable = true;
+            typescript.enable = true;
 
             # C/C++ settings
             cmake.enable = true;

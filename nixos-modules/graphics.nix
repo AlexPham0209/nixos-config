@@ -1,16 +1,23 @@
-{ config, lib, inputs, pkgs, ... }: {
+{
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+{
   options = {
     graphics.nvidia.enable = lib.mkEnableOption "Enable Nvidia Driver";
-  }; 
+  };
 
-  config = lib.mkIf config.graphics.nvidia.enable  {
+  config = lib.mkIf config.graphics.nvidia.enable {
     # Enable OpenGL
     hardware.graphics = {
       enable = true;
     };
 
     # Load nvidia driver for Xorg and Wayland
-    services.xserver.videoDrivers = ["nvidia"];
+    services.xserver.videoDrivers = [ "nvidia" ];
 
     hardware.nvidia = {
       # Modesetting is required.
@@ -18,7 +25,7 @@
 
       # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
       # Enable this if you have graphical corruption issues or application crashes after waking
-      # up from sleep. This fixes it by saving the entire VRAM memory to /tmp/ instead 
+      # up from sleep. This fixes it by saving the entire VRAM memory to /tmp/ instead
       # of just the bare essentials.
       powerManagement.enable = false;
 
@@ -31,7 +38,7 @@
       open = true;
 
       # Enable the Nvidia settings menu,
-    # accessible via `nvidia-settings`.
+      # accessible via `nvidia-settings`.
       nvidiaSettings = true;
 
       # Optionally, you may need to select the appropriate driver version for your specific GPU.

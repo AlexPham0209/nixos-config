@@ -12,6 +12,7 @@
     ./audio.nix
     ./users.nix
     ./network.nix
+    ./window-managers
   ];
 
   grub.enable = lib.mkDefault true;

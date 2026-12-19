@@ -1,4 +1,10 @@
-{ config, pkgs, inputs, ... }: {
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
+{
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "alex";
@@ -17,5 +23,5 @@
   };
 
   programs.home-manager.enable = true;
-  home.stateVersion = "26.05"; 
+  home.stateVersion = "26.05";
 }
