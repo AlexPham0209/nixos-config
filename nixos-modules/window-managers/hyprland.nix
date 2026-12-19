@@ -20,7 +20,14 @@
     environment.systemPackages = with pkgs; [
       waybar
       hyprpaper
+      hyprlauncher
     ];
+
+    # Screensharing
+    xdg.portal = {
+      enable = true;
+      extraPortals = with pkgs; [ xdg-desktop-portal-hyprland ];
+    };
   };
 
 }

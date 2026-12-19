@@ -96,6 +96,8 @@
             # C/C++ settings
             cmake.enable = true;
             clang.enable = true;
+
+            lua.enable = true;
           };
 
           # Controls visual aspects
