@@ -24,6 +24,7 @@
       awww
       ashell
       mpvpaper
+      swaybg
     ];
 
     # Screen sharing

@@ -32,8 +32,8 @@ hl.monitor({
 -- Second monitor
 hl.monitor({
   output = "HDMI-A-2",
-  mode = "preferred",
-  position = "auto",
+  mode = "2560x1440@144",
+  position = "1920x-700",
   scale = "1",
 })
 
