@@ -46,7 +46,6 @@
               extraSpecialArgs = { inherit inputs; };
               backupFileExtension = "backup";
               sharedModules = [
-                ./home-modules
                 nvf.homeModules.default
               ];
             };

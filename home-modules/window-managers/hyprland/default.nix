@@ -9,7 +9,7 @@
 {
   # Hyprland Configurations
   config = lib.mkIf osConfig.hyprland.enable {
-    home.file.".config/hypr" = {
+    xdg.configFile."hypr" = {
       source = ./config;
       recursive = true;
     };

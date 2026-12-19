@@ -20,7 +20,7 @@
     environment.systemPackages = with pkgs; [
       waybar
       waypaper
-      hyprlauncher
+      rofi
       awww
       ashell
       mpvpaper

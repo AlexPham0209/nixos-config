@@ -51,7 +51,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal = "alacritty"
 local fileManager = "dolphin"
-local menu = "hyprlauncher"
+local menu = "rofi -show drun"
 
 -------------------
 ---- AUTOSTART ----
@@ -64,7 +64,7 @@ local menu = "hyprlauncher"
 --
 hl.on("hyprland.start", function()
   hl.exec_cmd(terminal)
-  hl.exec_cmd("ashell & waypaper --restore && firefox")
+  hl.exec_cmd("ashell & waypaper --restore & firefox")
 end)
 
 -------------------------------
