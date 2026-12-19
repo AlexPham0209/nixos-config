@@ -25,6 +25,7 @@
       ashell
       mpvpaper
       swaybg
+      nwg-displays
     ];
 
     # Screen sharing

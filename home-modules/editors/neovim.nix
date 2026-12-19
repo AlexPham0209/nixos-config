@@ -48,6 +48,7 @@
           autocomplete.blink-cmp.enable = true;
           snippets.luasnip.enable = true;
           autopairs.nvim-autopairs.enable = true;
+
           clipboard = {
             enable = true;
             providers.wl-copy.enable = true;
@@ -117,7 +118,13 @@
             whichKey = {
               enable = true;
               setupOpts = {
-                register = { };
+                spec = [
+                  (lib.generators.mkLuaInline ''{ "<leader><leader>", group = "Smart-Splits" }'')
+                  (lib.generators.mkLuaInline ''{ "<leader>l", group = "LSP" }'')
+                  (lib.generators.mkLuaInline ''{ "<leader>g", group = "Lazygit" }'')
+                  (lib.generators.mkLuaInline ''{ "<leader>c", group = "Git-Conflict" }'')
+                  (lib.generators.mkLuaInline ''{ "<leader>t", group = "Gitsigns Blame" }'')
+                ];
               };
             };
             cheatsheet.enable = true;
@@ -150,6 +157,9 @@
               enable = true;
             };
           };
+
+          # Easy way of deleting buffers
+          mini.bufremove.enable = true;
 
           # Notification manager
           notify = {
@@ -238,14 +248,57 @@
             comment-nvim.enable = true;
           };
 
-          # Custom key maps
           keymaps = [
             # Open file system
             {
               key = "<C-n>";
               mode = "n";
               silent = true;
-              action = ":Neotree filesystem reveal left<CR>";
+              action = ":Neotree filesystem toggle reveal left<CR>";
+              desc = "Toggle Neotree filesystem";
+            }
+            {
+              key = "<leader>bd";
+              mode = "n";
+              silent = true;
+              lua = true;
+              action = "function() require('mini.bufremove').delete(0, false) end";
+              desc = "Delete Buffer (keep window)";
+            }
+            {
+              key = "<leader>bo";
+              mode = "n";
+              silent = true;
+              lua = true;
+              action = ''
+                function()
+                  local current = vim.api.nvim_get_current_buf()
+                  local bufremove = require('mini.bufremove')
+                  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+                    if buf ~= current and vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buflisted then
+                      bufremove.delete(buf, false)
+                    end
+                  end
+                end
+              '';
+              desc = "Delete Other Buffers";
+            }
+            {
+              key = "<leader>ba";
+              mode = "n";
+              silent = true;
+              lua = true;
+              action = ''
+                function()
+                  local bufremove = require('mini.bufremove')
+                  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+                    if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buflisted then
+                      bufremove.delete(buf, false)
+                    end
+                  end
+                end
+              '';
+              desc = "Delete All Buffers";
             }
           ];
         };
