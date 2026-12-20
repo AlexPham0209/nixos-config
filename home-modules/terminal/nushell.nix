@@ -1,4 +1,11 @@
-{ config, lib, inputs, pkgs, ... }: {
+{
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+{
   options = {
     nushell.enable = lib.mkEnableOption "Enable NuShell";
   };
@@ -10,7 +17,7 @@
       shellAliases = {
         rebuild = "sudo nixos-rebuild switch --flake ~/nix";
       };
-    }; 
+    };
 
     # Start Nushell on Bash initialization
     programs.bash.initExtra = ''
@@ -18,7 +25,7 @@
         exec nu
       fi
     '';
-    
+
     programs.carapace = {
       enable = true;
       enableNushellIntegration = true;

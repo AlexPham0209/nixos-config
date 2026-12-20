@@ -14,5 +14,6 @@
     ./editors
     ./terminal
     ./window-managers
+    ./file-managers
   ];
 }

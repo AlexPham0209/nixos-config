@@ -1,7 +1,20 @@
-{ config, lib, inputs, pkgs, ... }: {
-  imports = [
-    ./rust.nix
-  ];
+{
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+{
+  options = {
+    steam.enable = lib.mkEnableOption "Enable Steam";
+  };
 
-  rust.enable = lib.mkDefault true;
+  config = lib.mkIf config.steam.enable {
+    programs.steam = {
+      enable = true;
+      remotePlay.openFirewall = true;
+      dedicatedServer.openFirewall = true;
+    };
+  };
 }

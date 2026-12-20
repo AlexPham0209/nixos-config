@@ -31,7 +31,7 @@
           opts.tabstop = 2;
           opts.shiftwidth = 2;
 
-          # Essentials plugins
+          # Plugins for the statusline at the bottom of the screen
           statusline = {
             lualine = {
               enable = true;
@@ -44,16 +44,19 @@
             };
           };
 
+          # Additional plugins
           telescope.enable = true;
           autocomplete.blink-cmp.enable = true;
           snippets.luasnip.enable = true;
           autopairs.nvim-autopairs.enable = true;
 
+          # Copy and paste into clipboard
           clipboard = {
             enable = true;
             providers.wl-copy.enable = true;
           };
-          # LSP settings
+
+          # LSP and language settings
           lsp = {
             enable = true;
             formatOnSave = true;
@@ -145,6 +148,7 @@
 
           # File system
           # Can move between windows (File tree, editor window, etc) using <C-[hjkl]>
+          # Can resize windows using <M-[hjkl]
           # To access window options, press <C-W>
           filetree.neo-tree = {
             enable = true;
@@ -158,7 +162,7 @@
             };
           };
 
-          # Easy way of deleting buffers
+          # Easy way of deleting buffers while preserving window layout
           mini.bufremove.enable = true;
 
           # Notification manager
@@ -263,7 +267,7 @@
               silent = true;
               lua = true;
               action = "function() require('mini.bufremove').delete(0, false) end";
-              desc = "Delete Buffer (keep window)";
+              desc = "Delete Buffer";
             }
             {
               key = "<leader>bo";

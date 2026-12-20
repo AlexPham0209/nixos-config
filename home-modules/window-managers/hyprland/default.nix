@@ -14,7 +14,6 @@
       recursive = true;
     };
 
-    #
     xdg.configFile."ashell" = {
       source = ./ashell;
       recursive = true;
