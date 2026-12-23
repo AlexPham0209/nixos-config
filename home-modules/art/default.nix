@@ -3,5 +3,5 @@
     ./blender.nix
   ];
 
-  blender.enable = true;
+  blender.enable = false;
 }
