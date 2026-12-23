@@ -104,6 +104,7 @@
             clang.enable = true;
 
             lua.enable = true;
+            typst.enable = true;
           };
 
           # Controls visual aspects

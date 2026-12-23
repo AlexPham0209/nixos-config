@@ -11,6 +11,6 @@
     ./celeste.nix
   ];
 
-  celeste.enable = lib.mkDefault true;
-  minecraft.enable = lib.mkDefault true;
+  celeste.enable = lib.mkDefault false;
+  minecraft.enable = lib.mkDefault false;
 }

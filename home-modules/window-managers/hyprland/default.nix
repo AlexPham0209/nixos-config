@@ -1,6 +1,5 @@
 {
   config,
-  osConfig,
   lib,
   inputs,
   pkgs,
@@ -8,7 +7,11 @@
 }:
 {
   # Hyprland Configurations
-  config = lib.mkIf osConfig.hyprland.enable {
+  options = {
+    hyprland.enable = lib.mkEnableOption "Enable Hyprland";
+  };
+
+  config = lib.mkIf config.hyprland.enable {
     xdg.configFile."hypr" = {
       source = ./hypr;
       recursive = true;

@@ -1,7 +1,14 @@
-{ config, lib, inputs, pkgs, ... }: {
+{
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+{
   imports = [
     ./blender.nix
   ];
 
-  blender.enable = false;
+  blender.enable = lib.mkDefault false;
 }

@@ -12,7 +12,7 @@
     ./idea.nix
   ];
 
-  vscode.enable = lib.mkDefault true;
-  neovim.enable = lib.mkDefault true;
-  idea.enable = lib.mkDefault true;
+  vscode.enable = lib.mkDefault false;
+  neovim.enable = lib.mkDefault false;
+  idea.enable = lib.mkDefault false;
 }

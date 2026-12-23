@@ -81,8 +81,6 @@
   hardware.bluetooth.enable = true;
 
   # Install software across all users
-  programs.firefox.enable = true;
-  programs.google-chrome.enable = true;
   programs.steam.enable = true;
   programs.nix-ld = {
     enable = true;

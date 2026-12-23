@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   pkgs,
   inputs,
   ...
@@ -14,13 +15,44 @@
   home.username = "alex";
   home.homeDirectory = "/home/alex";
 
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
-  home.packages = with pkgs; [
-    (pkgs.writeShellScriptBin "my-hello" ''
-      echo "Hello, ${config.home.username}!"
-    '')
-  ];
+  # Development Tools
+  c.enable = true;
+  git.enable = true;
+  godot.enable = true;
+  java.enable = true;
+  node.enable = true;
+  python.enable = true;
+  rust.enable = true;
+  typst.enable = true;
+
+  # Art
+  blender.enable = false;
+
+  # Editors
+  idea.enable = true;
+  neovim.enable = true;
+  vscode.enable = true;
+
+  # Games
+  celeste.enable = true;
+  minecraft.enable = true;
+
+  # Internet
+  discord.enable = true;
+  firefox.enable = true;
+  spotify.enable = true;
+
+  # Terminal
+  bash.enable = true;
+  nushell.enable = true;
+  kitty.enable = true;
+  alacritty.enable = false;
+  yazi.enable = true;
+  zoxide.enable = true;
+  tmux.enable = true;
+
+  # Window Managers
+  hyprland.enable = osConfig.hyprland.enable;
 
   programs.home-manager.enable = true;
   home.stateVersion = "26.05";

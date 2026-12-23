@@ -1,4 +1,11 @@
-{ config, lib, inputs, pkgs, ... }: {
+{
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+{
   imports = [
     ./rust.nix
     ./python.nix
@@ -7,13 +14,15 @@
     ./c.nix
     ./node.nix
     ./git.nix
+    ./typst.nix
   ];
 
-  rust.enable = lib.mkDefault true;
-  python.enable = lib.mkDefault true;
-  java.enable = lib.mkDefault true;
-  godot.enable = lib.mkDefault true;
-  c.enable = lib.mkDefault true;
-  git.enable = lib.mkDefault true;
-  node.enable = lib.mkDefault true;
+  rust.enable = lib.mkDefault false;
+  python.enable = lib.mkDefault false;
+  java.enable = lib.mkDefault false;
+  godot.enable = lib.mkDefault false;
+  c.enable = lib.mkDefault false;
+  git.enable = lib.mkDefault false;
+  node.enable = lib.mkDefault false;
+  typst.enable = lib.mkDefault false;
 }
