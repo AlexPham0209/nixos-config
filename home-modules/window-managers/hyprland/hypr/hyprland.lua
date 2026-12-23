@@ -49,8 +49,9 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal = "alacritty"
+local terminal = "kitty"
 local fileManager = "dolphin"
+local tuiFileManager = "kitty yazi"
 local menu = "rofi -show drun"
 
 -------------------
@@ -286,6 +287,7 @@ hl.bind(
   hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. "+ SHIFT + E", hl.dsp.exec_cmd(tuiFileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -304,16 +306,16 @@ hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
 --
 -- Move window with mainMod + ctrl + arrow keys
-hl.bind(mainMod .. "+ CTRL + left", hl.dsp.window.move({ direction = "left" }))
-hl.bind(mainMod .. "+ CTRL + right", hl.dsp.window.move({ direction = "right" }))
-hl.bind(mainMod .. "+ CTRL + up", hl.dsp.window.move({ direction = "up" }))
-hl.bind(mainMod .. "+ CTRL + down", hl.dsp.window.move({ direction = "down" }))
+hl.bind(mainMod .. "+ SHIFT + left", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. "+ SHIFT + right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. "+ SHIFT + up", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. "+ SHIFT + down", hl.dsp.window.move({ direction = "down" }))
 
 -- Move window with mainMod + ctrl + hjkl (Vim keybindings)
-hl.bind(mainMod .. "+ CTRL + h", hl.dsp.window.move({ direction = "left" }))
-hl.bind(mainMod .. "+ CTRL + l", hl.dsp.window.move({ direction = "right" }))
-hl.bind(mainMod .. "+ CTRL + k", hl.dsp.window.move({ direction = "up" }))
-hl.bind(mainMod .. "+ CTRL + j", hl.dsp.window.move({ direction = "down" }))
+hl.bind(mainMod .. "+ SHIFT + h", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. "+ SHIFT + l", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. "+ SHIFT + k", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. "+ SHIFT + j", hl.dsp.window.move({ direction = "down" }))
 
 -- Resize window with mainMod + alt + arrow keys
 hl.bind(mainMod .. "+ ALT + left", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })

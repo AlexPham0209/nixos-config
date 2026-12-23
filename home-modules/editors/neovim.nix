@@ -94,7 +94,9 @@
               enable = config.java.enable;
             };
 
+            # Web development settings
             html.enable = true;
+            css.enable = true;
             typescript.enable = true;
 
             # C/C++ settings
