@@ -79,6 +79,7 @@
 
   # Bluetooth
   hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
 
   # Install software across all users
   programs.steam.enable = true;
