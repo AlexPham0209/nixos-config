@@ -79,7 +79,6 @@
 
   # Bluetooth
   hardware.bluetooth.enable = true;
-  services.blueman.enable = true;
 
   # Install software across all users
   programs.steam.enable = true;
@@ -101,6 +100,7 @@
     nixfmt
     nixd
     nixfmt-tree
+    overskride
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
