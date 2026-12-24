@@ -190,7 +190,6 @@
             # Activate terminal by pressing <C-T>
             toggleterm = {
               enable = true;
-              lazygit.enable = true;
             };
           };
 
