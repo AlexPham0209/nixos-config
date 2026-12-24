@@ -130,6 +130,7 @@
                   (lib.generators.mkLuaInline ''{ "<leader>g", group = "Lazygit" }'')
                   (lib.generators.mkLuaInline ''{ "<leader>c", group = "Git-Conflict" }'')
                   (lib.generators.mkLuaInline ''{ "<leader>t", group = "Gitsigns Blame" }'')
+                  (lib.generators.mkLuaInline ''{ "<leader>t", group = "Yazi" }'')
                 ];
               };
             };
@@ -203,6 +204,14 @@
             smart-splits.enable = true;
             undotree.enable = true;
             nvim-biscuits.enable = true;
+            yazi-nvim = {
+              enable = true;
+              mappings = {
+                openYazi = "<leader>yf";
+                openYaziDir = "<leader>yd";
+                yaziToggle = "<C-Y>";
+              };
+            };
 
             motion = {
               hop.enable = false;
@@ -306,6 +315,27 @@
                 end
               '';
               desc = "Delete All Buffers";
+            }
+            {
+              key = "<C-W><C-V>";
+              mode = "n";
+              silent = true;
+              action = ":vnew<CR>";
+              desc = "Create New Vertical Window";
+            }
+            {
+              key = "<C-W>n";
+              mode = "n";
+              silent = true;
+              action = ":new<CR>";
+              desc = "Create New Horizontal Window";
+            }
+            {
+              key = "<Esc>";
+              mode = "t";
+              silent = true;
+              action = ":<C-\\><C-N>";
+              desc = "Exit Terminal Mode";
             }
           ];
         };
