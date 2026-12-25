@@ -101,6 +101,7 @@
     nixd
     nixfmt-tree
     overskride
+    quickemu
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
